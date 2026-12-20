@@ -1,16 +1,16 @@
 {
-  "minimumBuild": 60,
-  "latestBuild": 60,
-  "latestVersion": "2.32.0",
-  "url": "https://rawa990.github.io/?v=60",
+  "minimumBuild": 61,
+  "latestBuild": 61,
+  "latestVersion": "2.33.0",
+  "url": "https://rawa990.github.io/?v=61",
   "apks": {
     "arm64": {
-      "bytes": 87439951,
-      "sha256": "d52db70eaa5d91a70038a6b1a82c1eb9dff474836602d22689816a0f3ec8828f"
+      "bytes": 87505727,
+      "sha256": "842a8db897ad3091c1c83a45a476e9382bf7be89afbb0ab2d29b47091a026981"
     },
     "arm32": {
-      "bytes": 73512135,
-      "sha256": "3498dad746fa761a67ddef609c7aec3304aa1204eb6b49e342d3cc3da9e81810"
+      "bytes": 73577911,
+      "sha256": "ee359de47c9487bb01ec4dd75fdae17c5159b8d078b693d2ce19b4f3d10475c7"
     }
   }
 }
