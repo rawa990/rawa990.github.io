@@ -1,0 +1,96 @@
+name: Studio release alert
+
+on:
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify published release and notify Firebase
+        env:
+          PREVIOUS: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, time
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          def request(url, token=None, payload=None):
+              headers = {"Accept": "application/json"}
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              data = None
+              if payload is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(payload).encode()
+              with urlopen(Request(url, data=data, headers=headers), timeout=20) as response:
+                  return json.load(response)
+
+          def feed(sha):
+              if not re.fullmatch("[a-f0-9]{40}", sha):
+                  raise ValueError("Invalid commit")
+              api = "https://api.github.com/repos/rawa990/rawa990.github.io/contents/version.json"
+              return json.loads(base64.b64decode(request(api + "?ref=" + sha, os.environ["GH_TOKEN"])["content"]))
+
+          dry_run = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          release = feed(os.environ["GITHUB_SHA"])
+          build, version = release["latestBuild"], release["latestVersion"]
+          if type(build) is not int or build <= 0 or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              raise ValueError("Invalid release")
+          if not dry_run and build <= feed(os.environ["PREVIOUS"])["latestBuild"]:
+              print("No newer build")
+              raise SystemExit()
+          for abi in ("arm64", "arm32"):
+              apk = release["apks"][abi]
+              if not re.fullmatch("[0-9a-f]{64}", apk["sha256"]) or apk["bytes"] <= 0:
+                  raise ValueError("Incomplete download information")
+
+          for attempt in range(45):
+              try:
+                  public = request("https://rawa990.github.io/version.json?at=" + str(int(time.time())))
+                  if public == release:
+                      break
+                  if public["latestBuild"] > build:
+                      print("A newer build has already gone live")
+                      raise SystemExit()
+              except (OSError, ValueError):
+                  pass
+              time.sleep(10)
+          else:
+              raise RuntimeError("Release did not go live")
+
+          provider = "//iam.googleapis.com/projects/95662809117/locations/global/workloadIdentityPools/photo-org-releases/providers/website-main"
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&" + urlencode({"audience": "https:" + provider})
+          jwt = request(url, os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+          federated = request("https://sts.googleapis.com/v1/token", payload={
+              "audience": provider,
+              "grantType": "urn:ietf:params:oauth:grant-type:token-exchange",
+              "requestedTokenType": "urn:ietf:params:oauth:token-type:access_token",
+              "subjectTokenType": "urn:ietf:params:oauth:token-type:jwt",
+              "subjectToken": jwt,
+              "scope": "https://www.googleapis.com/auth/cloud-platform"
+          })["access_token"]
+          account = "release-alerts@photo-org-studio.iam.gserviceaccount.com"
+          sender = request("https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/" + account + ":generateAccessToken",
+                           federated, {"scope": ["https://www.googleapis.com/auth/firebase.messaging"], "lifetime": "600s"})["accessToken"]
+          request("https://fcm.googleapis.com/v1/projects/photo-org-studio/messages:send", sender, {
+              "validate_only": dry_run,
+              "message": {
+                  "topic": "studio_direct_releases_v1",
+                  "data": {"build": str(build), "version": version},
+                  "android": {"priority": "HIGH", "ttl": "604800s", "collapse_key": "studio-update"}
+              }
+          })
+          print("Validated" if dry_run else "Firebase accepted", version, "build", build)
+          PY
