@@ -1,45 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2f6fc">
-<meta name="robots" content="noindex">
-<title>Join the Android test · Photo Org Studio</title>
-<meta name="description" content="Try Photo Org Studio on Android for free. Join the tester group and opt in on Google Play with the same account.">
-<meta property="og:title" content="Test Photo Org Studio on Android">
-<meta property="og:description" content="Try photo captions, notes and reports. Join the free Android test in two steps.">
-<meta property="og:image" content="https://rawa990.github.io/test/icon.png">
-<meta property="og:url" content="https://rawa990.github.io/test/">
-<link rel="icon" href="icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6fc;color:#152a43;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 32px,540px);margin:clamp(20px,5vh,56px) auto 40px}header{display:flex;align-items:center;gap:14px}img{border-radius:18px;box-shadow:0 4px 14px #19365916}strong{font-weight:680}header strong{display:block;font-size:20px;letter-spacing:-.5px}small,footer{color:#4b6077;font-size:14px}h1{font-size:clamp(27px,6.9vw,35px);letter-spacing:-1px;line-height:1.15;margin:24px 0 9px}p{margin:0;color:#3a506a}ol{background:white;border:1px solid #d9e3f1;box-shadow:0 8px 28px #17365208;border-radius:22px;padding:0 clamp(16px,4vw,24px);list-style:none;margin:20px 0}li{padding:20px 0}li+li{border-top:1px solid #d9e3f1}h2{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.35px;margin:0 0 9px}h2 span{display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#deecff;color:#174fae;font-size:16px}a{color:#134fae}li a{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 17px;background:#145ccb;color:#fff;border-radius:12px;font-weight:650;text-decoration:none;min-height:50px}li a:hover{background:#104698}li a:after{content:"↗";font-size:18px}a:focus-visible,summary:focus-visible{outline:3px solid #bd5203;outline-offset:4px}details{margin-top:17px}summary{cursor:pointer;font-weight:650}details p{margin-top:8px}footer{margin-top:22px;border-top:1px solid #d3deed;padding-top:14px}footer a{display:inline-block;padding-top:9px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ff">
+  <title>Join the free Android closed test | Photo Org Studio</title>
+  <meta name="description" content="Try Photo Org Studio free on Android. Join the Google Group, enroll on Google Play, then install and test photo captions, notes and reports for 14 days.">
+  <link rel="canonical" href="https://rawa990.github.io/test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Test Photo Org Studio on Android">
+  <meta property="og:description" content="Help improve photo captions, notes and reports. Join the free 14-day Android test in three steps.">
+  <meta property="og:image" content="https://rawa990.github.io/test/icon.png">
+  <meta property="og:image:alt" content="Photo Org Studio camera and notebook">
+  <meta property="og:url" content="https://rawa990.github.io/test/">
+  <link rel="icon" href="icon-176.png">
+  <!-- Keep the install gate in place even when the external stylesheet fails. -->
+  <style>#enrolled:not(:checked) ~ #installation { display: none }</style>
+  <link rel="stylesheet" href="test.css">
 </head>
 <body>
-<main>
-<header><img src="icon.png" width="68" height="68" alt=""><div><strong>Photo Org Studio</strong><small>Android · Free closed test · Ages 18+</small></div></header>
-<h1>Join the Android test</h1>
-<p>Open this page in Chrome. Use the <strong>same Google account</strong> for both steps and for the Play Store on your phone.</p>
-<ol>
-<li><h2><span>1</span>Join the tester group</h2>
-<p>Sign in to Google Groups. On the <strong>About</strong> page, tap <strong>Join group</strong> and confirm. Return here for step 2.</p>
-<a href="https://groups.google.com/g/photo-org-studio-android-testers/about" target="_blank" rel="noopener noreferrer">Open Google Groups</a></li>
-<li><h2><span>2</span>Become a tester</h2>
-<p>Tap <strong>Become a tester</strong> on Google Play. When you see <strong>You are a tester</strong>, follow the download link to install Photo Org Studio.</p>
-<a href="https://play.google.com/apps/testing/com.rki.photoorg.studio" target="_blank" rel="noopener noreferrer">Join on Google Play</a></li>
-</ol>
-<p>Please stay enrolled for <strong>14 consecutive days</strong>. Try captioning a sample photo, adding a note and exporting a report. Share feedback through Google Play.</p>
-<details>
-<summary>“Content unavailable” or no Join button?</summary>
-<p>Open <a href="https://groups.google.com/my-groups" target="_blank" rel="noopener noreferrer">My groups</a> with your Play Store account. If you see <strong>Photo Org Studio Android Testers</strong>, go to step 2. Conversations are private, so you can ignore a warning about reading them.</p>
-<p>If the group is missing, reopen step 1 in Chrome. You can also <a href="mailto:photo-org-studio-android-testers+subscribe@googlegroups.com?subject=Subscribe&amp;body=Please%20subscribe%20me.">join by email</a>. Send the message from your Play Store account and follow the confirmation email from Google Groups before step 2.</p>
-</details>
-<details>
-<summary>“App not available” on Google Play?</summary>
-<p>Check that you joined the group in step 1. Tap your profile picture on Google Play and select the account you used to join. If you just joined, wait a few minutes and reopen step 2.</p>
-</details>
-<footer>Google manages enrollment. The group owner can see membership details. Other testers cannot see the member list. This page has no email form.<br><a href="/privacy-policy.html">Privacy policy</a></footer>
-</main>
+  <header>
+    <div class="wrap">
+      <div class="brand"><img src="icon-176.png" alt="" width="54" height="54">Photo Org Studio</div>
+      <div class="landscape" aria-hidden="true">
+        <svg viewBox="0 0 460 232" fill="none">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#85b8ff"/><stop offset=".87" stop-color="#f2f7fc"/>
+            </linearGradient>
+            <linearGradient id="water" x2="0" y2="1">
+              <stop stop-color="#bedcf7"/><stop offset="1" stop-color="#639cea"/>
+            </linearGradient>
+          </defs>
+          <rect width="460" height="232" fill="url(#sky)"/>
+          <circle cx="303" cy="78" r="32" fill="#fff1c3"/>
+          <path fill="#aecff8" d="M0 147 133 45l30 31 13-5 66 60 57-18 36 16 125-87v115H0Z"/>
+          <path fill="#f3f9ff" d="m73 91 60-46 30 31 13-5 28 25-29-13-12 9-32-25-12 18-9-4Z"/>
+          <path fill="#629bde" d="m0 83 106 33 58-18 37 25 42 9 89 25H0Z"/>
+          <path fill="#346ab5" d="M460 81 356 125l-22 1-31 9-16-3-82 27h255Z"/>
+          <path fill="url(#water)" d="M0 157h460v75H0Z"/>
+          <path stroke="#fff" opacity=".76" stroke-width="2" d="M262 164h75m-54 6h30m-40 9h47m-22 8h25m-39 6h19"/>
+          <path fill="#19457d" d="M460 118q-63 39-126 43l126 18ZM0 110l141 48 73 13L0 215Z"/>
+          <path stroke="white" stroke-width="3" stroke-linecap="round" d="M48 58V31h27m310 0h27v27M48 174v27h27m310 0h27v-27"/>
+        </svg>
+      </div>
+      <h1>Join the Android test</h1>
+      <p>Organize your photos, add notes and turn them into reports. Help us improve Studio with your feedback.</p>
+      <div class="meta">Free to test <span>14 days</span> Ages 18+</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="account" aria-label="Important account reminder">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 3v.25"/>
+      </svg>
+      <p><strong>Important</strong> Use the <b>same Google account</b> for Google Groups, the Google Play test and the Play Store on your Android device. A different account can make the app appear unavailable.</p>
+    </aside>
+    <div class="columns">
+      <section aria-labelledby="join">
+        <h2 id="join">How to join</h2>
+        <p class="hint">Open this page in Chrome. Each button opens a new tab or app. Return here after each step.</p>
+        <!-- TEST LINKS: All Google destinations live in this list. Edit the href on each named link here only. -->
+        <ol class="steps">
+          <li>
+            <h3><span>1</span>Join the Google Group</h3>
+            <p>Open Google Groups and sign in with your Android device’s Play Store account. On the <b>About</b> page, tap <b>Join group</b> and confirm. Check your membership, then come back here.</p>
+            <a class="action" id="group" href="https://groups.google.com/g/photo-org-studio-android-testers/about" target="_blank" rel="noopener noreferrer">JOIN GOOGLE GROUP</a>
+            <details>
+              <summary>“Content unavailable” or no Join button?</summary>
+              <p>Look for <b>Photo Org Studio Android Testers</b> in <a id="memberships" href="https://groups.google.com/my-groups" target="_blank" rel="noopener noreferrer">My groups</a>. If it’s listed, continue to step 2. Access to conversations is separate.</p>
+              <p>If it’s missing, try step 1 in Chrome with your Play Store account. You can also <a id="subscribe" href="mailto:photo-org-studio-android-testers+subscribe@googlegroups.com?subject=Subscribe&amp;body=Please%20subscribe%20me.">join by email</a> from that account. Follow Google’s confirmation email, then check My groups again.</p>
+            </details>
+            <label><input type="checkbox" id="joined" autocomplete="off">I found the group in My groups.</label>
+          </li>
+          <li>
+            <h3><span>2</span>Become a Google Play tester</h3>
+            <p>Open the closed test below. Tap <b>Become a tester</b>. Wait for Google Play to say <b>“You are a tester”</b>, then return here for installation.</p>
+            <a class="action" id="opt-in" href="https://play.google.com/apps/testing/com.rki.photoorg.studio" target="_blank" rel="noopener noreferrer">JOIN GOOGLE PLAY TEST</a>
+            <details>
+              <summary>“App not available” on Google Play?</summary>
+              <p>Check your membership in step 1. Tap your Google Play profile picture and select the account that joined the group. If you just joined, wait a few minutes and try again. Check your Play country and device compatibility if the message persists.</p>
+            </details>
+          </li>
+          <li>
+            <h3><span>3</span>Install Photo Org Studio</h3>
+            <p>Only continue after Google Play confirms enrollment. This checklist is for you. This page can’t check your Google account or enroll you.</p>
+            <div class="confirm">
+              <input type="checkbox" id="enrolled" autocomplete="off" aria-controls="installation">
+              <label for="enrolled">I see “You are a tester” on Google Play.</label>
+              <div id="installation">
+                <p>Open the Play Store below and tap <b>Install</b> or <b>Update</b>. Open Photo Org Studio, try its features and send us bugs or suggestions through Google Play.</p>
+                <a class="action" id="install" href="https://play.google.com/store/apps/details?id=com.rki.photoorg.studio" target="_blank" rel="noopener noreferrer">INSTALL PHOTO ORG STUDIO</a>
+                <p class="hint">If the listing won’t open, return to step 2 and use the download link under “You are a tester” on Google Play.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <!-- END TEST LINKS -->
+      </section>
+
+      <div class="sidebar">
+        <section class="requirements" aria-labelledby="expect">
+          <h2 id="expect">What you’ll need</h2>
+          <ul>
+            <li>A compatible <b>Android 7 or newer</b> device with Google Play and a Google account.</li>
+            <li>We need at least <b>12 testers</b> to stay opted in on Google Play for <b>14 consecutive days</b>.</li>
+            <li>Keep the app installed and use it during the test. Try captioning a sample photo, adding a note and exporting a report.</li>
+            <li>Share honest feedback, even if everything worked. Report any issues you find.</li>
+          </ul>
+          <p>We apply separately for production access. Google reviews the testing process. Installing the app alone doesn’t guarantee approval.</p>
+        </section>
+
+        <section class="faq" aria-labelledby="questions">
+          <h2 id="questions">Frequently asked questions</h2>
+          <details><summary>Is Photo Org Studio free to test?</summary><p>Yes. Participation in the closed test is free.</p></details>
+          <details><summary>Do I need to pay?</summary><p>No payment or purchase is required to participate.</p></details>
+          <details><summary>How long must I participate?</summary><p>Stay in the group and remain enrolled in the Google Play test for 14 consecutive days. Please keep the app installed and use it throughout.</p></details>
+          <details><summary>Do I need a Google account?</summary><p>Yes. Use the same account for every step, including the Play Store on your device.</p></details>
+          <details><summary>Can testers participate from other countries?</summary><p>Yes, if your Play country is included in the test and your device is compatible.</p></details>
+          <details><summary>How do I report bugs?</summary><p>Open Photo Org Studio’s listing in the Play Store and send private feedback to the developer. Include your device model, Android version, steps to reproduce and what you expected. Leave out private photos and account details.</p></details>
+        </section>
+      </div>
+    </div>
+    <footer>Google manages enrollment. The group owner can see membership details. This page doesn’t collect emails.
+      <div><a href="/privacy-policy.html">Privacy policy</a> <a href="mailto:rawakamal1990@gmail.com">Privacy contact</a></div>
+    </footer>
+  </main>
 </body>
 </html>

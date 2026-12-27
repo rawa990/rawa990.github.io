@@ -1,0 +1,140 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #122a49;
+  --text: #394f69;
+  --line: #d9e4f1;
+  --blue: #175ccc;
+  --pale: #e9f2ff;
+}
+body {
+  margin: 0;
+  background: #f6f9fe;
+  color: var(--text);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(calc(100% - 2rem), 69rem); margin: 0 auto }
+header {
+  background: linear-gradient(115deg, #fff 12%, #e7f1ff);
+  border-bottom: 1px solid var(--line);
+  padding: 1.35rem 0 1.6rem;
+}
+header .wrap { position: relative }
+.landscape { display: none }
+.brand, .meta, h3, .action, label, .account { display: flex; align-items: center; gap: .7rem }
+.brand { font-size: 1.2rem; font-weight: 710; letter-spacing: -.035em; color: var(--ink) }
+.brand img { border-radius: .9rem; box-shadow: 0 3px 12px #173a6817 }
+h1, h2, h3, b, strong, summary { color: var(--ink) }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance }
+h1 { margin: 1.15rem 0 .65rem; font-size: clamp(1.9rem, 5vw, 3.15rem); letter-spacing: -.05em }
+h2 { margin: 0 0 .55rem; font-size: 1.45rem; letter-spacing: -.035em }
+h3 { margin: 0 0 .8rem; font-size: clamp(1.08rem, 3vw, 1.28rem); letter-spacing: -.025em }
+p { margin: 0 }
+header p { max-width: 34rem; font-size: 1.045rem }
+.meta { margin-top: 1rem; color: #144b99; font-weight: 650; font-size: .9rem; flex-wrap: wrap; gap: .5rem }
+.meta span { padding-inline: .65rem; border-inline: 1px solid #9bbbe1 }
+.account {
+  align-items: flex-start;
+  background: #fffaec;
+  border: 1px solid #eedca9;
+  color: #59401a;
+  border-radius: 1rem;
+  margin: 1.35rem 0 1.8rem;
+  padding: 1rem;
+  font-size: .96rem;
+}
+.account strong { display: block; color: #854400 }
+.account b { color: inherit }
+.account svg { flex: none; color: #955600 }
+.columns, .sidebar { display: grid; gap: 1.5rem; align-items: start; min-width: 0 }
+.columns > *, .sidebar > * { min-width: 0 }
+.hint, footer, .requirements p, .steps details { font-size: .925rem }
+.steps { padding: 0; margin: 1.05rem 0 0; list-style: none }
+.steps li, .requirements, .faq {
+  position: relative;
+  background: white;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  box-shadow: 0 5px 20px #19497707;
+}
+.steps li + li { margin-top: 1.15rem }
+.steps li + li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: calc(clamp(1rem, 3vw, 1.55rem) + 1.08rem);
+  height: calc(1.15rem + 2px);
+  border-left: 2px solid #afcaed;
+}
+h3 span {
+  display: grid;
+  place-items: center;
+  width: 2.18rem;
+  height: 2.18rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--blue);
+  font-size: 1rem;
+}
+.steps li:first-child h3 span, .steps:has(#joined:checked) li:nth-child(2) h3 span,
+.steps li:has(#enrolled:checked) h3 span { color: white; background: var(--blue) }
+a { color: #1253af; text-underline-offset: .2em }
+.action {
+  justify-content: center;
+  margin-top: 1rem;
+  min-height: 3.25rem;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-align: center;
+  border-radius: .8rem;
+  padding: .75rem;
+}
+.action::after { content: "↗"; font: 1.2rem/1 system-ui }
+.action:hover { background: #0e469f }
+:focus-visible { outline: 3px solid #b45205; outline-offset: 3px }
+summary { cursor: pointer; font-weight: 630; padding: .9rem 0; min-height: 3rem }
+summary:hover, .steps summary { color: #124f9e }
+details p { padding-bottom: .95rem }
+.faq details + details { border-top: 1px solid var(--line) }
+.faq details:last-child:not([open]) { margin-bottom: -.65rem }
+label { min-height: 3rem; cursor: pointer; font-size: .965rem; font-weight: 550; color: var(--ink) }
+input { width: 1.25rem; height: 1.25rem; flex: none; margin: 0; accent-color: var(--blue); cursor: pointer }
+.confirm { display: grid; grid-template-columns: auto 1fr; column-gap: .7rem; align-items: center; margin-top: .5rem }
+#installation { grid-column: 1/-1; margin-top: .65rem }
+#installation .hint { margin-top: .85rem }
+.requirements { background: #edf5ff; border-color: #d5e6fa }
+.requirements ul { padding-left: 1.15rem; margin: 1rem 0 }
+.requirements li { padding-left: .25rem; margin-bottom: .72rem }
+.requirements li::marker { color: var(--blue) }
+.requirements p { border-top: 1px solid #c2d8ef; padding-top: 1rem }
+footer { padding: 1.2rem 0 2rem; margin-top: 2rem; border-top: 1px solid var(--line) }
+footer a { display: inline-block; padding: .75rem 1rem .75rem 0 }
+@media (min-width: 46rem) {
+  header { padding: 2.2rem 0 }
+  header .wrap { padding-right: 43% }
+  .landscape {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(2deg);
+    width: 39%;
+    border-radius: 1.4rem;
+    overflow: hidden;
+    padding: .45rem;
+    border: 1px solid white;
+    background: #ffffffa1;
+    box-shadow: 0 14px 32px #1949771f;
+  }
+  .landscape svg { display: block; width: 100%; border-radius: 1rem }
+  .account { padding: 1.15rem 1.4rem; gap: .9rem }
+}
+@media (min-width: 56rem) {
+  .columns { grid-template-columns: 1.45fr 1fr; gap: 2rem }
+}
